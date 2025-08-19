@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voting App</title>
+
+  <!-- Internal CSS -->
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .app {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+      text-align: center;
+      width: 350px;
+    }
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+    button {
+      margin: 8px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.2s;
+      color: white;
+    }
+    button:hover {
+      opacity: 0.8;
+    }
+    .option1 { background: #4caf50; }
+    .option2 { background: #2196f3; }
+    .option3 { background: #ff9800; }
+    .reset { background: #f44336; margin-top: 15px; }
+    p {
+      margin-top: 15px;
+      font-size: 16px;
+      font-weight: bold;
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <h2>Voting App</h2>
+    <div>
+      <button class="option1" onclick="vote('option1')">Option 1</button>
+      <button class="option2" onclick="vote('option2')">Option 2</button>
+      <button class="option3" onclick="vote('option3')">Option 3</button>
+    </div>
+    <p id="results">Option 1: 0 | Option 2: 0 | Option 3: 0</p>
+    <button class="reset" onclick="resetVotes()">Reset</button>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    let votes = { option1: 0, option2: 0, option3: 0 };
+
+    function vote(option) {
+      votes[option]++;
+      updateResults();
+    }
+
+    function updateResults() {
+      document.getElementById("results").textContent =
+        `Option 1: ${votes.option1} | Option 2: ${votes.option2} | Option 3: ${votes.option3}`;
+    }
+
+    function resetVotes() {
+      votes = { option1: 0, option2: 0, option3: 0 };
+      updateResults();
+    }
+  </script>
+</body>
+</html>
+
+
